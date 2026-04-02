@@ -19,7 +19,7 @@ load_dotenv()
 #constant values
 QUERY = "Agentic AI"
 MAX_RESULTS = 10
-
+#func1
 def fetch_papers(query, days_back=1):
     #calculates yesterday's date
     yesterday = datetime.now() - timedelta(days=days_back)
@@ -34,7 +34,7 @@ def fetch_papers(query, days_back=1):
     f"&sortBy=submittedDate"
     f"&sortOrder=descending"
     )
-    #attemp+ timeout if no response
+    #attemp+ timeout if no response 
     try:
         response = requests.get(url, timeout=10)
         #raises for status check if it is 4xx or 5xx raise HTTPError automatically
@@ -57,7 +57,7 @@ def fetch_papers(query, days_back=1):
     
 
     #now we are going to parse xml intp readab;e text 
-
+#2
 def parse_papers(xml_text):
      
     namespace = {"atom": "http://www.w3.org/2005/Atom"}
@@ -177,7 +177,9 @@ def run_digest():
     if success:
         print(f"Digest sent successfully to {recipient}")
     else:
-        print("Digest failed - check errors above.")              
+        print("Digest failed - check errors above.")     
+
+#next impro
 
             
 if __name__ == "__main__":
